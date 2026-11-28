@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Falco X4 · Drone da ispezione · Volantis Robotics</title>
+  <meta name="description" content="Falco X4: drone da ispezione industriale con payload intercambiabile da 2 kg, 45 minuti di volo e protezione IP55.">
+  <meta name="theme-color" content="#F3F5F7">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/barlow-semi-condensed-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./node_modules/three/build/three.module.js",
+        "three/addons/": "./node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/viewer.js"></script>
+</head>
+<body>
+  <!-- Icone: tratto 1.5px, 24×24 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.4-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 21v-5h5"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M5 19h14"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m0 0 5-5m-5 5 5 5"/></symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5V16M8 7.5v.01M11.5 16v-5.5m0 2.5c0-1.5 1-2.5 2.3-2.5s2.2.9 2.2 2.5v3"/></symbol>
+      <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><path d="M17 7v.01"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M4.5 4.5 19.5 19.5M19.5 4.5l-6.4 6.4M10.9 13.1 4.5 19.5"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+  <!-- 1 · Header -->
+  <header class="site-header" data-header>
+    <div class="wrap site-header__bar">
+      <a class="logo" href="#top" aria-label="Volantis Robotics, home">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7h7.5L16 20.5 21.5 7H29L18.6 27h-5.2z"/><path class="logo__wing" d="M16 13.2 19.4 7h-6.8z"/></svg>
+        <span class="logo__word">Volantis<span>Robotics</span></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Sezioni della pagina">
+        <ul>
+          <li><a class="main-nav__item" href="#video"><span class="roll"><span data-text="Video">Video</span></span></a></li>
+          <li><a class="main-nav__item" href="#panoramica"><span class="roll"><span data-text="Panoramica">Panoramica</span></span></a></li>
+          <li><a class="main-nav__item" href="#specifiche"><span class="roll"><span data-text="Specifiche">Specifiche</span></span></a></li>
+          <li><a class="main-nav__item" href="#risorse"><span class="roll"><span data-text="Risorse">Risorse</span></span></a></li>
+          <li><a class="main-nav__item" href="#correlati"><span class="roll"><span data-text="Altri prodotti">Altri prodotti</span></span></a></li>
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        <button class="icon-btn" type="button" aria-label="Cerca nel sito"><svg class="icon"><use href="#i-search"/></svg></button>
+        <a class="btn btn--ghost btn--sm site-header__contact" href="#preventivo">Contattaci</a>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Apri il menu" data-nav-toggle>
+          <svg class="icon icon--open"><use href="#i-menu"/></svg>
+          <svg class="icon icon--close"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1b · Sub-nav prodotto (compare allo scroll) -->
+  <div class="subnav" data-subnav aria-hidden="true">
+    <div class="wrap subnav__bar">
+      <span class="subnav__name">Falco X4</span>
+      <nav aria-label="Sezioni del prodotto">
+        <ul class="subnav__links">
+          <li><a href="#video">Video</a></li>
+          <li><a href="#panoramica">Panoramica</a></li>
+          <li><a href="#specifiche">Specifiche</a></li>
+          <li><a href="#risorse">Risorse</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary btn--sm" href="#preventivo">Richiedi preventivo</a>
+    </div>
+  </div>
+
+  <main id="contenuto">
+    <!-- 2 · Hero + viewer 3D -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="stage" data-stage>
+        <div class="stage__canvas" data-viewer aria-label="Modello 3D interattivo del drone Falco X4. Trascina per ruotare." role="img"></div>
+        <p class="stage__fallback" data-viewer-fallback hidden>Il tuo browser non supporta WebGL: il modello 3D non può essere mostrato. Le specifiche complete sono più sotto.</p>
+
+        <div class="wrap stage__copy">
+          <nav class="crumbs" aria-label="Percorso">
+            <ol>
+              <li><span class="roll"><span data-text="Prodotti">Prodotti</span></span></li>
+              <li><span class="roll"><span data-text="Droni">Droni</span></span></li>
+              <li aria-current="page">Falco X4</li>
+            </ol>
+          </nav>
+          <h1 class="hero__title" id="hero-title">Falco X4</h1>
+          <p class="hero__lead">Il drone da ispezione che cambia sensore in dieci secondi e vola anche sotto la pioggia.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#preventivo">Richiedi preventivo</a>
+            <a class="btn btn--ghost" href="#risorse">Scarica scheda tecnica <svg class="icon"><use href="#i-download"/></svg></a>
+          </div>
+        </div>
+
+        <div class="stage__controls" data-viewer-controls>
+          <div class="variants" role="radiogroup" aria-label="Colore della scocca">
+            <button class="variant is-active" type="button" role="radio" aria-checked="true" data-variant="ice" style="--swatch:#E7EBEF" aria-label="Bianco ghiaccio"></button>
+            <button class="variant" type="button" role="radio" aria-checked="false" data-variant="graphite" style="--swatch:#2A313B" aria-label="Grafite"></button>
+            <button class="variant" type="button" role="radio" aria-checked="false" data-variant="signal" style="--swatch:#FF5A1F" aria-label="Arancio segnale"></button>
+            <span class="variants__name" data-variant-name aria-live="polite">Bianco ghiaccio</span>
+          </div>
+          <p class="stage__hint"><svg class="icon"><use href="#i-rotate"/></svg> Trascina per ruotare</p>
+          <div class="tools">
+            <button class="icon-btn" type="button" data-zoom="in" aria-label="Avvicina"><svg class="icon"><use href="#i-plus"/></svg></button>
+            <button class="icon-btn" type="button" data-zoom="out" aria-label="Allontana"><svg class="icon"><use href="#i-minus"/></svg></button>
+            <button class="icon-btn" type="button" data-reset aria-label="Ripristina la vista"><svg class="icon"><use href="#i-reset"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <dl class="ruler">
+          <div class="ruler__item"><dt>Autonomia</dt><dd><span class="num">45</span> min</dd></div>
+          <div class="ruler__item"><dt>Payload</dt><dd><span class="num">2</span> kg</dd></div>
+          <div class="ruler__item"><dt>Portata</dt><dd><span class="num">8</span> km</dd></div>
+          <div class="ruler__item"><dt>Protezione</dt><dd><span class="num">IP55</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 5 · Video -->
+    <section class="section video" id="video" aria-labelledby="video-title">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 id="video-title">Il prototipo in azione</h2>
+        </header>
+        <div class="player" data-player>
+          <div class="player__screen" data-player-screen>
+            <video class="player__video" data-player-video src="assets/video/falco-x4-ispezione.mp4" poster="assets/video/falco-x4-ispezione.jpg" preload="metadata" playsinline aria-label="Falco X4 ispeziona la pala di una turbina eolica (animazione 3D, senza audio)"></video>
+            <button class="player__play" type="button" data-player-play aria-label="Riproduci: Test in volo">
+              <svg class="icon"><use href="#i-play"/></svg>
+            </button>
+            <div class="player__caption">
+              <span class="player__title">Test in volo: ispezione di una pala eolica</span>
+              <span class="player__time">0:12</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Panoramica -->
+    <section class="section overview" id="panoramica" aria-labelledby="overview-title">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 id="overview-title">Un drone, tre tipi di ispezione</h2>
+          <p class="section__lead">Ponti, linee elettriche, pale eoliche e coperture. Falco X4 porta il sensore giusto per ogni lavoro, senza cambiare macchina.</p>
+        </header>
+
+        <div class="feature">
+          <figure class="feature__media">
+            <svg class="plate" viewBox="0 0 480 320" role="img" aria-labelledby="plate1-t">
+              <title id="plate1-t">Disegno tecnico del Falco X4 visto dall'alto, con quote</title>
+              <defs>
+                <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v6" class="hatch"/></pattern>
+              </defs>
+              <g class="plate__grid"><path d="M0 40h480M0 80h480M0 120h480M0 160h480M0 200h480M0 240h480M0 280h480M60 0v320M120 0v320M180 0v320M240 0v320M300 0v320M360 0v320M420 0v320"/></g>
+              <g class="ink">
+                <path d="M240 160 150 70M240 160l90-90M240 160l-90 90M240 160l90 90" class="arm"/>
+                <circle cx="150" cy="70" r="46" class="disc"/><circle cx="330" cy="70" r="46" class="disc"/>
+                <circle cx="150" cy="250" r="46" class="disc"/><circle cx="330" cy="250" r="46" class="disc"/>
+                <circle cx="150" cy="70" r="11"/><circle cx="330" cy="70" r="11"/><circle cx="150" cy="250" r="11"/><circle cx="330" cy="250" r="11"/>
+                <path d="M118 52 182 88M298 88l64-36M118 268l64-36M298 232l64 36" class="blade"/>
+                <rect x="200" y="126" width="80" height="68" rx="14" fill="url(#hatch)"/>
+                <rect x="200" y="126" width="80" height="68" rx="14"/>
+                <rect x="214" y="140" width="52" height="40" rx="6"/>
+              </g>
+              <g class="mark">
+                <path d="M104 296h272M104 290v12M376 290v12"/>
+                <text x="240" y="314" text-anchor="middle">420 mm</text>
+                <circle cx="240" cy="160" r="4"/><path d="M240 160h150v-32"/>
+                <text x="396" y="124">baricentro</text>
+              </g>
+            </svg>
+          </figure>
+          <div class="feature__body">
+            <h3>Drone</h3>
+            <p>Telaio in carbonio da 1,2 kg con bracci ripiegabili: entra in uno zaino e si apre in meno di un minuto. Vola per 45 minuti con 2 kg di carico.</p>
+            <a class="link-arrow" href="#specifiche">Scopri di più <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+          </div>
+        </div>
+
+        <div class="feature feature--flip">
+          <figure class="feature__media">
+            <svg class="plate" viewBox="0 0 480 320" role="img" aria-labelledby="plate2-t">
+              <title id="plate2-t">I tre moduli sensore intercambiabili: termocamera, LiDAR e camera zoom</title>
+              <g class="plate__grid"><path d="M0 40h480M0 80h480M0 120h480M0 160h480M0 200h480M0 240h480M0 280h480M60 0v320M120 0v320M180 0v320M240 0v320M300 0v320M360 0v320M420 0v320"/></g>
+              <g class="ink">
+                <rect x="40" y="90" width="110" height="34" rx="6"/><path d="M70 124v16M120 124v16"/>
+                <rect x="55" y="140" width="80" height="80" rx="40" fill="url(#hatch)"/><rect x="55" y="140" width="80" height="80" rx="40"/>
+                <circle cx="95" cy="180" r="18"/><circle cx="95" cy="180" r="7"/>
+                <rect x="185" y="90" width="110" height="34" rx="6"/><path d="M215 124v16M265 124v16"/>
+                <rect x="198" y="140" width="84" height="84" rx="8"/>
+                <circle cx="240" cy="182" r="24" fill="url(#hatch)"/><circle cx="240" cy="182" r="24"/><path d="M216 182h48"/>
+                <rect x="330" y="90" width="110" height="34" rx="6"/><path d="M360 124v16M410 124v16"/>
+                <rect x="345" y="140" width="80" height="70" rx="10"/>
+                <rect x="425" y="155" width="20" height="40" rx="3" fill="url(#hatch)"/><rect x="425" y="155" width="20" height="40" rx="3"/>
+                <circle cx="385" cy="175" r="16"/>
+              </g>
+              <g class="mark">
+                <text x="95" y="252" text-anchor="middle">Termocamera</text>
+                <text x="240" y="252" text-anchor="middle">LiDAR</text>
+                <text x="385" y="252" text-anchor="middle">Zoom 30×</text>
+                <path d="M40 66h400M40 60v12M440 60v12"/>
+                <text x="240" y="54" text-anchor="middle">attacco QuickMount · 10 s</text>
+              </g>
+            </svg>
+          </figure>
+          <div class="feature__body">
+            <h3>Sensoristica</h3>
+            <p>Termocamera per i difetti nascosti, LiDAR per i modelli 3D, zoom ottico 30× per leggere una targhetta da 50 metri. Si cambiano a mano, senza attrezzi.</p>
+            <a class="link-arrow" href="#specifiche">Scopri di più <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+          </div>
+        </div>
+
+        <div class="feature">
+          <figure class="feature__media">
+            <svg class="plate" viewBox="0 0 480 320" role="img" aria-labelledby="plate3-t">
+              <title id="plate3-t">Tablet con l'app di missione: percorso automatico attorno a una pala eolica</title>
+              <g class="plate__grid"><path d="M0 40h480M0 80h480M0 120h480M0 160h480M0 200h480M0 240h480M0 280h480M60 0v320M120 0v320M180 0v320M240 0v320M300 0v320M360 0v320M420 0v320"/></g>
+              <g class="ink">
+                <rect x="60" y="40" width="360" height="240" rx="18"/>
+                <rect x="76" y="56" width="328" height="208" rx="6"/>
+                <path d="M240 250V150" class="arm"/>
+                <path d="M240 150 240 72M240 150l-66 40M240 150l66 40" class="blade"/>
+                <circle cx="240" cy="150" r="7" fill="url(#hatch)"/><circle cx="240" cy="150" r="7"/>
+                <rect x="96" y="72" width="70" height="36" rx="4"/><path d="M104 84h40M104 96h28"/>
+              </g>
+              <g class="mark">
+                <path d="M262 80c40 20 60 50 60 80s-20 60-82 76c-60-16-82-46-82-76s20-60 60-80" class="route"/>
+                <circle cx="262" cy="80" r="5"/><circle cx="322" cy="160" r="5"/><circle cx="240" cy="236" r="5"/><circle cx="158" cy="160" r="5"/>
+                <text x="330" y="152">WP 2</text>
+                <text x="96" y="234">Missione: orbita</text><text x="96" y="252">14 punti</text>
+              </g>
+            </svg>
+          </figure>
+          <div class="feature__body">
+            <h3>Controllo</h3>
+            <p>Disegni il percorso sul tablet, il drone lo vola da solo e torna a casa. Evita gli ostacoli a 360° e ripete la stessa missione ogni mese, punto per punto.</p>
+            <a class="link-arrow" href="#specifiche">Scopri di più <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · Specifiche tecniche -->
+    <section class="section specs" id="specifiche" aria-labelledby="specs-title">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 id="specs-title">Specifiche tecniche</h2>
+        </header>
+        <div class="tabs" role="tablist" aria-label="Categorie di specifiche" data-tabs></div>
+        <div data-panels></div>
+      </div>
+    </section>
+
+    <!-- 6 · Risorse e download -->
+    <section class="section resources" id="risorse" aria-labelledby="res-title">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 id="res-title">Risorse e download</h2>
+        </header>
+        <ul class="files">
+          <li class="file roll-host"><span class="file__type">PDF</span><h3 class="file__name">Scheda tecnica</h3><p class="file__meta">PDF · 2 MB · IT/EN</p><span class="file__get"><span class="roll"><span data-text="Scarica">Scarica</span></span> <svg class="icon"><use href="#i-download"/></svg></span></li>
+          <li class="file roll-host"><span class="file__type">PDF</span><h3 class="file__name">Manuale utente</h3><p class="file__meta">PDF · 8 MB · IT/EN</p><span class="file__get"><span class="roll"><span data-text="Scarica">Scarica</span></span> <svg class="icon"><use href="#i-download"/></svg></span></li>
+          <li class="file roll-host"><span class="file__type">STEP</span><h3 class="file__name">Modello CAD</h3><p class="file__meta">STEP · 24 MB</p><span class="file__get"><span class="roll"><span data-text="Accedi per scaricare">Accedi per scaricare</span></span> <svg class="icon"><use href="#i-lock"/></svg></span></li>
+          <li class="file roll-host"><span class="file__type">STL</span><h3 class="file__name">Modello 3D</h3><p class="file__meta">STL · 12 MB</p><span class="file__get"><span class="roll"><span data-text="Accedi per scaricare">Accedi per scaricare</span></span> <svg class="icon"><use href="#i-lock"/></svg></span></li>
+          <li class="file roll-host"><span class="file__type">PDF</span><h3 class="file__name">Paper scientifico</h3><p class="file__meta">PDF · 1 MB · EN</p><span class="file__get"><span class="roll"><span data-text="Scarica">Scarica</span></span> <svg class="icon"><use href="#i-download"/></svg></span></li>
+          <li class="file roll-host"><span class="file__type">PDF</span><h3 class="file__name">Certificazioni</h3><p class="file__meta">PDF · 3 MB · IT/EN</p><span class="file__get"><span class="roll"><span data-text="Scarica">Scarica</span></span> <svg class="icon"><use href="#i-download"/></svg></span></li>
+        </ul>
+        <p class="resources__note"><svg class="icon"><use href="#i-lock"/></svg> <span>Alcuni documenti richiedono la registrazione. <span class="resources__login roll-host"><span class="roll"><span data-text="Accedi">Accedi</span></span></span></span></p>
+      </div>
+    </section>
+
+    <!-- 7 · Prodotti correlati -->
+    <section class="section related" id="correlati" aria-labelledby="rel-title">
+      <div class="wrap">
+        <header class="section__head section__head--row">
+          <h2 id="rel-title">Esplora altri prodotti</h2>
+          <div class="related__nav">
+            <span class="link-arrow roll-host"><span class="roll"><span data-text="Vedi tutti">Vedi tutti</span></span> <svg class="icon"><use href="#i-arrow-right"/></svg></span>
+            <button class="icon-btn icon-btn--line" type="button" data-carousel="prev" aria-label="Prodotti precedenti"><svg class="icon"><use href="#i-chevron-left"/></svg></button>
+            <button class="icon-btn icon-btn--line" type="button" data-carousel="next" aria-label="Prodotti successivi"><svg class="icon"><use href="#i-chevron-right"/></svg></button>
+          </div>
+        </header>
+        <ul class="carousel" data-carousel-track>
+          <li class="product">
+            <div class="product__link roll-host">
+              <svg class="product__art" viewBox="0 0 240 150" aria-hidden="true"><g class="ink"><path d="M120 75 72 50M120 75l48-25M120 75l-48 25M120 75l48 25" class="arm"/><circle cx="72" cy="50" r="22" class="disc"/><circle cx="168" cy="50" r="22" class="disc"/><circle cx="72" cy="100" r="22" class="disc"/><circle cx="168" cy="100" r="22" class="disc"/><rect x="100" y="60" width="40" height="30" rx="8"/></g></svg>
+              <h3 class="product__name">Falco X2</h3>
+              <p class="product__desc">Drone compatto per ispezioni al chiuso e spazi stretti.</p>
+              <span class="product__more"><span class="roll"><span data-text="Scopri">Scopri</span></span> <svg class="icon"><use href="#i-arrow-right"/></svg></span>
+            </div>
+          </li>
+          <li class="product">
+            <div class="product__link roll-host">
+              <svg class="product__art" viewBox="0 0 240 150" aria-hidden="true"><g class="ink"><path d="M30 78 120 62l90 16-90 8z"/><path d="M120 62v-6M112 92h16l-8 30z"/><path d="M96 70h48" class="arm"/></g><g class="mark"><path d="M30 78h180"/></g></svg>
+              <h3 class="product__name">Gheppio M1</h3>
+              <p class="product__desc">Ala fissa per mappare chilometri di linee e condotte.</p>
+              <span class="product__more"><span class="roll"><span data-text="Scopri">Scopri</span></span> <svg class="icon"><use href="#i-arrow-right"/></svg></span>
+            </div>
+          </li>
+          <li class="product">
+            <div class="product__link roll-host">
+              <svg class="product__art" viewBox="0 0 240 150" aria-hidden="true"><g class="ink"><rect x="104" y="14" width="32" height="26" rx="8"/><path d="M114 27h12" class="arm"/><rect x="98" y="46" width="44" height="50" rx="8"/><path d="M98 54 80 90M142 54l18 36M108 96l-4 44M132 96l4 44"/></g></svg>
+              <h3 class="product__name">Orsa H2</h3>
+              <p class="product__desc">Umanoide per magazzini e linee di montaggio.</p>
+              <span class="product__more"><span class="roll"><span data-text="Scopri">Scopri</span></span> <svg class="icon"><use href="#i-arrow-right"/></svg></span>
+            </div>
+          </li>
+          <li class="product">
+            <div class="product__link roll-host">
+              <svg class="product__art" viewBox="0 0 240 150" aria-hidden="true"><g class="ink"><rect x="62" y="52" width="116" height="62" rx="26"/><rect x="96" y="22" width="48" height="36" rx="4"/><circle cx="88" cy="83" r="10"/><circle cx="152" cy="83" r="10"/><path d="M120 22V10" class="arm"/></g></svg>
+              <h3 class="product__name">Pilota C3</h3>
+              <p class="product__desc">Radiocomando con schermo da 7" leggibile al sole.</p>
+              <span class="product__more"><span class="roll"><span data-text="Scopri">Scopri</span></span> <svg class="icon"><use href="#i-arrow-right"/></svg></span>
+            </div>
+          </li>
+          <li class="product">
+            <div class="product__link roll-host">
+              <svg class="product__art" viewBox="0 0 240 150" aria-hidden="true"><g class="ink"><path d="M50 110h140l-14-44H64z"/><path d="M64 66 88 34h64l24 32"/><path d="M100 110V92h40v18" class="arm"/></g><g class="mark"><path d="M120 50v12"/></g></svg>
+              <h3 class="product__name">Base D1</h3>
+              <p class="product__desc">Hangar automatico: ricarica e decollo senza operatore.</p>
+              <span class="product__more"><span class="roll"><span data-text="Scopri">Scopri</span></span> <svg class="icon"><use href="#i-arrow-right"/></svg></span>
+            </div>
+          </li>
+        </ul>
+        <nav class="pager" aria-label="Prodotto precedente e successivo">
+          <span class="pager__item roll-host"><svg class="icon"><use href="#i-arrow-left"/></svg> <span><small>Prodotto precedente</small><span class="roll"><span data-text="Falco X2">Falco X2</span></span></span></span>
+          <span class="pager__item roll-host"><span><small>Prodotto successivo</small><span class="roll"><span data-text="Gheppio M1">Gheppio M1</span></span></span> <svg class="icon"><use href="#i-arrow-right"/></svg></span>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 8 · CTA finale + modulo preventivo -->
+    <section class="cta" id="preventivo" aria-labelledby="cta-title">
+      <div class="wrap cta__grid">
+        <div class="cta__copy">
+          <h2 id="cta-title">Pronto a integrare Falco X4 nel tuo progetto?</h2>
+          <p>Raccontaci cosa devi ispezionare. Un tecnico ti propone la configurazione di sensori adatta e il preventivo.</p>
+        </div>
+        <form class="quote" data-quote novalidate>
+          <div class="field">
+            <label for="q-name">Nome e cognome</label>
+            <input id="q-name" name="name" type="text" autocomplete="name" required>
+            <p class="field__error" id="q-name-err" hidden>Scrivi il tuo nome.</p>
+          </div>
+          <div class="field">
+            <label for="q-company">Azienda</label>
+            <input id="q-company" name="company" type="text" autocomplete="organization" required>
+            <p class="field__error" id="q-company-err" hidden>Scrivi il nome dell'azienda.</p>
+          </div>
+          <div class="field">
+            <label for="q-email">Email di lavoro</label>
+            <input id="q-email" name="email" type="email" autocomplete="email" required>
+            <p class="field__error" id="q-email-err" hidden>Serve un'email valida, ad esempio nome@azienda.it.</p>
+          </div>
+          <button class="btn btn--primary quote__submit" type="submit">Richiedi preventivo</button>
+          <p class="quote__done" data-quote-done hidden role="status"><svg class="icon"><use href="#i-check"/></svg> <span>Richiesta pronta. In questa versione dimostrativa i dati non vengono inviati.</span></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9 · Footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__cols">
+        <div><h2>Prodotti</h2><ul><li><span class="hover-line">Droni</span></li><li><span class="hover-line">Umanoidi</span></li><li><span class="hover-line">Controllori</span></li></ul></div>
+        <div><h2>Soluzioni</h2><ul><li><span class="hover-line">Industria</span></li><li><span class="hover-line">Ricerca</span></li><li><span class="hover-line">Università</span></li></ul></div>
+        <div><h2>Azienda</h2><ul><li><span class="hover-line">Chi siamo</span></li><li><span class="hover-line">Lavora con noi</span></li><li><span class="hover-line">Contatti</span></li></ul></div>
+        <div><h2>Supporto</h2><ul><li><span class="hover-line">Documentazione</span></li><li><span class="hover-line">Assistenza</span></li><li><span class="hover-line">FAQ</span></li></ul></div>
+      </div>
+      <div class="site-footer__mid">
+        <ul class="social" aria-label="Social">
+          <li><span role="img" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></span></li>
+          <li><span role="img" aria-label="YouTube"><svg class="icon"><use href="#i-youtube"/></svg></span></li>
+          <li><span role="img" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></span></li>
+          <li><span role="img" aria-label="X"><svg class="icon"><use href="#i-x"/></svg></span></li>
+        </ul>
+        <p class="lang"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg> <span><span class="visually-hidden">Lingua: </span>Italiano</span></p>
+      </div>
+      <div class="site-footer__legal">
+        <p>© 2026 Volantis Robotics · <span class="hover-line">Privacy</span> · <span class="hover-line">Cookie</span> · <span class="hover-line">Termini</span></p>
+        <p>Progetto scolastico GPOI, alvoro svolto da: Gabriele Bianco, Pietro Vicari e Dario Marguccio.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
